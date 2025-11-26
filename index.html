@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Study Planner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>Study Planner</h1>
+    </header>
+
+    <main class="container">
+      <section class="card form-card" aria-labelledby="form-title">
+        <h2 id="form-title" class="sr-only">Add a new study task</h2>
+        <form id="taskForm" autocomplete="off">
+          <div class="form-row">
+            <label for="subjectInput">Subject Name</label>
+            <input id="subjectInput" name="subject" type="text" placeholder="e.g., Math" required />
+          </div>
+          <div class="form-row">
+            <label for="taskInput">Task / Topic</label>
+            <input id="taskInput" name="task" type="text" placeholder="e.g., Practice calculus" required />
+          </div>
+          <div class="form-row">
+            <label for="deadlineInput">Deadline</label>
+            <input id="deadlineInput" name="deadline" type="date" required />
+          </div>
+          <button id="addBtn" type="submit" class="btn primary">Add Task</button>
+        </form>
+      </section>
+
+      <section class="progress-section card" aria-labelledby="progress-title">
+        <div class="progress-header">
+          <h2 id="progress-title">Progress</h2>
+          <span id="progressText" aria-live="polite">0% complete</span>
+        </div>
+        <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </section>
+
+      <section class="card tasks-card" aria-labelledby="tasks-title">
+        <div class="tasks-header">
+          <h2 id="tasks-title">Your Tasks</h2>
+          <button id="clearCompletedBtn" class="btn subtle" type="button" title="Clear completed tasks">Clear Completed</button>
+        </div>
+        <div id="emptyState" class="empty-state" hidden>
+          <p>No tasks yet. Add your first study task above!</p>
+        </div>
+        <div id="taskList" class="tasks-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Works offline. Data stored in your browser.</small>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
